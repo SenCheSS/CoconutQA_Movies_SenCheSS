@@ -7,7 +7,7 @@ class TestMoviesPositive:
     """Позитивные тесты для Movies API"""
 
     def test_get_all_movies(self, api_manager):
-        """Тест получения списка всех фильмов"""
+        """Тест: получения списка всех фильмов"""
         response = api_manager.movies_api.get_all_movies()
         assert response.status_code == 200
         data = response.json()
@@ -24,7 +24,7 @@ class TestMoviesPositive:
         print(f"Получено {len(data['movies'])} фильмов, всего: {data['count']}")
 
     def test_get_movies_with_filters(self, api_manager):
-        """Тест получения фильмов с фильтрами"""
+        """Тест: получения фильмов с фильтрами"""
         filters = [
             {"location": "MSK"},
             {"location": "SPB"},
@@ -54,7 +54,7 @@ class TestMoviesPositive:
                 print(f"   Genre IDs в ответе: {genre_ids}")
 
     def test_get_movie_by_id(self, api_manager):
-        """Тест получения фильма по ID"""
+        """Тест: получения фильма по ID"""
         movies_response = api_manager.movies_api.get_all_movies()
         movies_data = movies_response.json()
 
@@ -74,7 +74,7 @@ class TestMoviesPositive:
             print(f"Получен фильм по ID: {movie_id}")
 
     def test_create_movie(self, api_manager):
-        """Тест создания фильма"""
+        """Тест: создания фильма"""
         # Генерируем новые данные специально для этого теста
         movie_data = DataGenerator.generate_movie_data()
 
@@ -98,7 +98,7 @@ class TestMoviesPositive:
         assert delete_response.status_code == 200
 
     def test_update_movie(self, api_manager, created_movie):
-        """Тест обновления фильма"""
+        """Тест: обновления фильма"""
         if created_movie:
             movie_id = created_movie["id"]
             update_data = DataGenerator.generate_movie_update_data()
@@ -112,7 +112,7 @@ class TestMoviesPositive:
             print(f"Фильм {movie_id} успешно обновлен")
 
     def test_delete_movie(self, api_manager, movie_data):
-        """Тест удаления фильма"""
+        """Тест: удаления фильма"""
         create_response = api_manager.movies_api.create_movie(movie_data)
         assert create_response.status_code == 201
 
@@ -123,4 +123,4 @@ class TestMoviesPositive:
 
         get_response = api_manager.movies_api.get_movie_by_id(movie_id, expected_status=404)
         assert get_response.status_code == 404
-        print(f"✅ Фильм {movie_id} успешно удален")
+        print(f"Фильм {movie_id} успешно удален")

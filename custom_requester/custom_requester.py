@@ -45,7 +45,6 @@ class CustomRequester:
         return response
 
     def log_request_and_response(self, response):
-        # Твой существующий метод логирования
         try:
             request = response.request
             GREEN = '\033[32m'

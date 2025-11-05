@@ -7,7 +7,7 @@ from utils.data_generator import DataGenerator
 
 
 def get_auth_token():
-    """Получение JWT токена"""
+    """Получение токена"""
     auth_url = f"{AUTH_BASE_URL}login"
     auth_data = {
         "email": "api1@gmail.com",
@@ -48,9 +48,9 @@ def session(auth_token):
     # Добавляем авторизацию если токен получен
     if auth_token:
         http_session.headers.update({"Authorization": f"Bearer {auth_token}"})
-        print("✅ Authorization header added to session")
+        print("Authorization header added to session")
     else:
-        print("⚠️ No authorization token - only public endpoints will work")
+        print("No authorization token - only public endpoints will work")
 
     yield http_session
     http_session.close()
