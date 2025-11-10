@@ -1,6 +1,5 @@
 import pytest
 import requests
-import json
 from constants import MOVIES_BASE_URL, AUTH_BASE_URL
 from api.api_manager import ApiManager
 from utils.data_generator import DataGenerator
@@ -16,7 +15,7 @@ def get_auth_token():
 
     try:
         response = requests.post(auth_url, json=auth_data, timeout=10)
-        if response.status_code == 201:
+        if response.status_code == 200:
             data = response.json()
             token = data.get('accessToken')
             print("Token obtained successfully")

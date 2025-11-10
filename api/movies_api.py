@@ -1,5 +1,3 @@
-import pytest
-import requests
 from constants import MOVIES_BASE_URL
 from custom_requester.custom_requester import CustomRequester
 
